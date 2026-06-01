@@ -1,0 +1,86 @@
+# Gold Ornament Calculator PWA
+
+A lightweight, offline-capable Progressive Web App (PWA) designed for calculating gold ornament prices, rates, and making charges tailored for the Indian market.
+
+---
+
+## 🤖 AI Assistant Context (READ FIRST)
+
+If you are an AI assistant picking up this project to add features, debug, or modify code, you **must** adhere strictly to the following architectural constraints and guidelines:
+
+### 1. Architectural Constraints
+* **Tech Stack:** Vanilla JavaScript, HTML5, and Tailwind CSS (via CDN).
+* **Zero Heavy Frameworks:** DO NOT introduce React, Vue, Angular, or heavy libraries. The app must remain under 1MB and load instantly.
+* **Offline-First (PWA):** The app works 100% offline. If you add new static assets (images, fonts, scripts), you must ensure they are handled gracefully by the PWA environment (though `service-worker.js` is currently caching dynamically).
+* **Separation of Concerns:** 
+  * `js/calculator.js` MUST contain ONLY pure functions for mathematical logic. No DOM manipulation.
+  * `js/ui.js` handles ALL DOM manipulation and event listeners.
+* **Multi-language Support:** The app supports English, Hindi, and Gujarati. Do not hardcode user-facing strings in HTML or UI logic. Use the dictionary in `js/i18n.js`.
+
+### 2. Testing Requirements
+* The math engine (`js/calculator.js`) maintains **100% unit test coverage** using Jest.
+* If you modify any calculation logic, you MUST update `tests/calculator.test.js`.
+* Never suggest code changes to the calculator engine without also providing the updated Jest tests.
+
+### 3. Agent Execution Limits (Security)
+* **DO NOT attempt to execute `git commit`, `git push`, or `git reset`.** The user's execution environment explicitly denies these commands to AI agents.
+* Propose code modifications using standard file edit tools, then instruct the user to test and commit the changes manually.
+
+### 4. CI/CD & Deployment Pipeline
+* The project is continuously deployed to Firebase Hosting via GitHub Actions.
+* **DO NOT interact with Firebase CLI.**
+* **Deployment Workflow:** 
+  1. Create a non-main branch.
+  2. Implement features and ensure `npm test` passes.
+  3. The user manually pushes the branch to GitHub and opens a Pull Request to `main`.
+  4. Merging the PR triggers the `.github/workflows/deploy.yml` pipeline, which runs tests and automatically deploys to Firebase.
+
+---
+
+## 📁 Project Structure
+
+```text
+.
+├── index.html                   # Main UI entry point (Tailwind CSS applied here)
+├── manifest.json                # PWA manifest
+├── service-worker.js            # PWA offline cache handler
+├── firebase.json                # Firebase Hosting configuration
+├── js/
+│   ├── calculator.js            # Pure math logic (Test-driven)
+│   ├── ui.js                    # DOM manipulation & event binding
+│   └── i18n.js                  # Localization dictionary
+├── tests/
+│   └── calculator.test.js       # Jest unit tests for the math engine
+├── package.json                 # Node dependencies (Jest)
+└── .github/workflows/           
+    └── deploy.yml               # GitHub Actions CI/CD pipeline
+```
+
+## 🚀 Local Development Workflow
+
+### 1. Run the App Locally
+Because this app uses ES6 Modules (if applicable) and Service Workers, it must be served over HTTP, not `file://`.
+Run any simple local server:
+```bash
+npx serve .
+# or
+python3 -m http.server 8000
+```
+
+### 2. Run the Test Suite
+Ensure dependencies are installed, then run Jest:
+```bash
+npm install
+npm test
+```
+
+### 3. Deployment
+Handled entirely by GitHub. Do not attempt manual Firebase deployments.
+```bash
+git checkout -b feature/your-new-feature
+# ... make changes ...
+git add .
+git commit -m "feat: your new feature description"
+git push -u origin feature/your-new-feature
+```
+Then, create a Pull Request on GitHub. Once merged to `main`, GitHub Actions will deploy it live.
