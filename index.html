@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Gold Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode: 'media' }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass { background: rgba(245, 245, 247, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        @media (prefers-color-scheme: dark) { .glass { background: rgba(24, 24, 27, 0.85); } }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        select { -webkit-appearance: none; appearance: none; }
+        /* Modal Animation */
+        .modal-enter { opacity: 0; transform: scale(0.95); transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
+        .modal-enter-active { opacity: 1; transform: scale(1); }
+        .modal-exit-active { opacity: 0; transform: scale(0.95); transition: opacity 0.15s ease-in, transform 0.15s ease-in; }
+    </style>
+</head>
+<body class="bg-[#E5E5EA] dark:bg-zinc-950 text-slate-800 dark:text-slate-100 pb-[220px] transition-colors duration-300">
+
+    <!-- Header (Compacted with Language Switcher & Settings) -->
+    <header class="glass sticky top-0 z-50 px-5 py-2.5 flex justify-between items-center border-b border-slate-300/60 dark:border-zinc-800/60 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)]">
+        <h1 class="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-yellow-600">Gold Calculator</h1>
+        
+        <div class="flex items-center gap-2">
+            <div class="flex items-center bg-slate-200/50 dark:bg-zinc-800/50 rounded-full px-3 py-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 text-slate-500 mr-1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m10.5 21 5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 0 1 6-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 0 1-3.827-5.802" /></svg>
+                <select id="lang-selector" onchange="changeLanguage(this.value)" class="bg-transparent text-slate-600 dark:text-slate-300 font-bold text-[13px] outline-none cursor-pointer">
+                    <option value="en" class="text-slate-800">EN</option>
+                    <option value="hi" class="text-slate-800">हिंदी</option>
+                    <option value="gu" class="text-slate-800">ગુજ</option>
+                </select>
+            </div>
+            <button id="btn-settings" class="p-1.5 text-slate-500 hover:text-amber-500 transition-colors bg-slate-200/50 dark:bg-zinc-800/50 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="px-4 mt-3 max-w-lg mx-auto h-full flex flex-col justify-center">
+        
+        <!-- Segmented Control -->
+        <div class="bg-[#D1D1D6] dark:bg-zinc-800/80 p-1 rounded-[12px] flex overflow-x-auto no-scrollbar relative mb-3">
+            <button id="tab-mode1" data-i18n="modeTotal" class="tab-btn flex-1 py-1.5 px-2 bg-[#F2F2F7] dark:bg-zinc-700 shadow-sm text-xs font-bold text-slate-800 dark:text-white rounded-[8px] whitespace-nowrap transition-all">Calculate Total</button>
+            <button id="tab-mode2" data-i18n="modeRate" class="tab-btn flex-1 py-1.5 px-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white whitespace-nowrap transition-all">Find Rate</button>
+            <button id="tab-mode3" data-i18n="modeCharges" class="tab-btn flex-1 py-1.5 px-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white whitespace-nowrap transition-all">Find Charges</button>
+        </div>
+
+        <!-- Custom GST Warning -->
+        <div id="gst-warning" class="hidden bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 text-xs font-semibold px-3 py-2.5 rounded-[12px] mb-3 flex items-center shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 mr-2 flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            <span data-i18n="gstWarning">Note: GST is modified from the standard 3%</span>
+        </div>
+
+        <!-- Main Input Card -->
+        <div class="bg-[#F2F2F7] dark:bg-zinc-900 rounded-[20px] p-4 shadow-[0_4px_20px_rgb(0,0,0,0.02)] border border-slate-200 dark:border-zinc-800/80 space-y-3.5">
+            
+            <!-- Grand Total Input -->
+            <div id="wrap-grand-total" class="hidden">
+                <label data-i18n="finalBill" class="block text-[10px] font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-1 ml-1">Final Bill Amount</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 font-semibold text-xl">₹</span>
+                    <input id="in-grand-total" type="number" class="w-full bg-[#E5E5EA] dark:bg-zinc-950/50 rounded-[14px] py-2.5 pl-10 pr-4 text-2xl font-bold text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:bg-white dark:focus:bg-zinc-800 focus:ring-2 focus:ring-amber-400 transition-all outline-none" placeholder="">
+                </div>
+            </div>
+
+            <!-- Gold Rate -->
+            <div id="wrap-gold-rate">
+                <label data-i18n="goldRate" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1 ml-1">Gold Rate (per gram)</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 font-semibold text-xl">₹</span>
+                    <input id="in-gold-rate" type="number" class="w-full bg-[#E5E5EA] dark:bg-zinc-950/50 rounded-[14px] py-2.5 pl-10 pr-4 text-2xl font-bold text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:bg-white dark:focus:bg-zinc-800 focus:ring-2 focus:ring-amber-400 transition-all outline-none" placeholder="">
+                </div>
+            </div>
+
+            <!-- Weight -->
+            <div id="wrap-weight">
+                <label data-i18n="weight" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1 ml-1">Weight</label>
+                <div class="relative">
+                    <input id="in-weight" type="number" class="w-full bg-[#E5E5EA] dark:bg-zinc-950/50 rounded-[14px] py-2.5 pl-4 pr-16 text-2xl font-bold text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:bg-white dark:focus:bg-zinc-800 focus:ring-2 focus:ring-amber-400 transition-all outline-none" placeholder="">
+                    <span data-i18n="grams" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 font-medium text-base">grams</span>
+                </div>
+            </div>
+
+            <!-- Making Charges -->
+            <div id="wrap-making-charges">
+                <div class="flex justify-between items-center mb-1 ml-1">
+                    <label data-i18n="makingCharges" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Making Charges</label>
+                    <div class="flex bg-[#D1D1D6] dark:bg-zinc-800 p-0.5 rounded-md">
+                        <button id="btn-mc-percent" class="px-3 py-1 text-[11px] font-bold bg-[#F2F2F7] dark:bg-zinc-700 text-slate-800 dark:text-white rounded shadow-sm">%</button>
+                        <button id="btn-mc-pergram" class="px-3 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition-colors">₹/g</button>
+                        <button id="btn-mc-flat" data-i18n="flatRs" class="px-3 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition-colors">Flat ₹</button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <input id="in-making-charges" type="number" class="w-full bg-[#E5E5EA] dark:bg-zinc-950/50 rounded-[14px] py-2.5 pl-4 pr-12 text-2xl font-bold text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:bg-white dark:focus:bg-zinc-800 focus:ring-2 focus:ring-amber-400 transition-all outline-none" placeholder="">
+                    <span id="mc-unit" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 font-medium text-lg">%</span>
+                </div>
+            </div>
+
+            <!-- Other Charges -->
+            <div id="wrap-other-charges">
+                <label data-i18n="otherCharges" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1 ml-1">Other Charges (Hallmark etc.)</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 font-semibold text-xl">₹</span>
+                    <input id="in-other-charges" type="number" class="w-full bg-[#E5E5EA] dark:bg-zinc-950/50 rounded-[14px] py-2.5 pl-10 pr-4 text-2xl font-bold text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:bg-white dark:focus:bg-zinc-800 focus:ring-2 focus:ring-amber-400 transition-all outline-none" placeholder="">
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Floating Action Footer (Detailed Breakdown) -->
+    <div class="fixed bottom-0 w-full glass border-t border-slate-300/60 dark:border-zinc-800/60 pb-safe shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.1)] rounded-t-[24px] overflow-hidden max-w-lg mx-auto left-0 right-0">
+        
+        <!-- FOOTER: MODE 1 -->
+        <div id="footer-mode1" class="px-6 py-4 block">
+            <div class="space-y-1.5 mb-3 border-b border-slate-200 dark:border-zinc-700/50 pb-3">
+                <div class="flex justify-between items-center">
+                    <span data-i18n="goldValue" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Gold Value</span>
+                    <span id="out-m1-gold" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">₹ 0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span data-i18n="makingCharges" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Making Charges</span>
+                    <span id="out-m1-making" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">+ ₹ 0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span data-i18n="otherCharges" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Other Charges</span>
+                    <span id="out-m1-other" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">+ ₹ 0</span>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mb-1">
+                <span data-i18n="subtotal" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Subtotal</span>
+                <span id="out-m1-subtotal" class="text-xs font-bold text-slate-800 dark:text-slate-200">₹ 0</span>
+            </div>
+            <div class="flex justify-between items-center mb-3">
+                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300"><span data-i18n="gstLabel">GST</span> (<span id="out-m1-gst-rate">3</span>%)</span>
+                <span id="out-m1-gst" class="text-xs font-bold text-slate-800 dark:text-slate-200">+ ₹ 0</span>
+            </div>
+            <div class="flex justify-between items-end pt-3 border-t border-slate-300 dark:border-zinc-700 border-dashed">
+                <span data-i18n="grandTotal" class="text-sm font-extrabold text-slate-800 dark:text-white mb-1">Grand Total</span>
+                <span id="out-m1-grand" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-yellow-600 leading-none">₹ 0</span>
+            </div>
+        </div>
+
+        <!-- FOOTER: MODE 2 -->
+        <div id="footer-mode2" class="px-6 py-4 hidden">
+            <div class="space-y-1.5 mb-3 border-b border-slate-200 dark:border-zinc-700/50 pb-3">
+                <div class="flex justify-between items-center">
+                    <span data-i18n="preGst" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Back-calculated Pre-GST Subtotal</span>
+                    <span id="out-m2-pregst" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">₹ 0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span data-i18n="minusMaking" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Minus Making Charges</span>
+                    <span id="out-m2-minus-making" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">- ₹ 0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span data-i18n="minusOther" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Minus Other Charges</span>
+                    <span id="out-m2-minus-other" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">- ₹ 0</span>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mb-3">
+                <span data-i18n="impliedGoldValue" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Implied Gold Value</span>
+                <span id="out-m2-implied-gold" class="text-xs font-bold text-slate-800 dark:text-slate-200">₹ 0</span>
+            </div>
+            <div class="flex justify-between items-end pt-3 border-t border-slate-300 dark:border-zinc-700 border-dashed">
+                <div class="flex flex-col">
+                    <span data-i18n="impliedGoldRate" class="text-sm font-extrabold text-slate-800 dark:text-white mb-1">Implied Gold Rate</span>
+                    <span data-i18n="perGram" class="text-[10px] font-semibold text-slate-400">Per gram</span>
+                </div>
+                <span id="out-m2-rate" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-yellow-600 leading-none">₹ 0</span>
+            </div>
+        </div>
+
+        <!-- FOOTER: MODE 3 -->
+        <div id="footer-mode3" class="px-6 py-4 hidden">
+            <div class="space-y-1.5 mb-3 border-b border-slate-200 dark:border-zinc-700/50 pb-3">
+                <div class="flex justify-between items-center">
+                    <span data-i18n="preGst" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Back-calculated Pre-GST Subtotal</span>
+                    <span id="out-m3-pregst" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">₹ 0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span data-i18n="minusGold" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Minus Gold Value</span>
+                    <span id="out-m3-minus-gold" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">- ₹ 0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span data-i18n="minusOther" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Minus Other Charges</span>
+                    <span id="out-m3-minus-other" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">- ₹ 0</span>
+                </div>
+            </div>
+            <div class="flex justify-between items-end pt-3 border-t border-slate-300 dark:border-zinc-700 border-dashed">
+                <div class="flex flex-col">
+                    <span data-i18n="impliedMaking" class="text-sm font-extrabold text-slate-800 dark:text-white mb-1">Implied Making Charges</span>
+                    <span data-i18n="flatOrPerc" class="text-[10px] font-semibold text-slate-400">Flat Amount | Percentage</span>
+                </div>
+                <div class="text-right">
+                    <span id="out-m3-making-flat" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-yellow-600 leading-none block">₹ 0</span>
+                    <span id="out-m3-making-percent" class="text-sm font-bold text-amber-600 dark:text-amber-500 mt-1 inline-block bg-amber-100 dark:bg-amber-900/30 px-2 rounded">0.00%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm" id="modal-overlay"></div>
+        <div class="modal-enter bg-white dark:bg-zinc-900 rounded-[24px] p-6 shadow-2xl w-[90%] max-w-sm relative z-10 border border-slate-100 dark:border-zinc-800">
+            <div class="flex justify-between items-center mb-5">
+                <h2 data-i18n="settingsTitle" class="text-lg font-extrabold text-slate-800 dark:text-white tracking-tight">Settings</h2>
+                <button id="btn-close-settings" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label data-i18n="gstRateLabel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2 ml-1">GST Rate (%)</label>
+                    <div class="relative">
+                        <input id="in-gst-rate" type="number" class="w-full bg-[#F2F2F7] dark:bg-zinc-950/50 rounded-[14px] py-3 pl-4 pr-12 text-xl font-bold text-slate-800 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-zinc-800 focus:ring-2 focus:ring-amber-400 transition-all outline-none" value="3">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 font-medium text-lg">%</span>
+                    </div>
+                </div>
+                <p data-i18n="gstHelp" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed px-1">
+                    Standard GST on gold jewelry in India is 3%. Only change this if tax laws update.
+                </p>
+            </div>
+            
+            <button id="btn-save-settings" data-i18n="saveBtn" class="w-full mt-6 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 rounded-[14px] transition-colors shadow-[0_4px_14px_rgba(245,158,11,0.4)]">
+                Save Changes
+            </button>
+        </div>
+    </div>
+
+    <script src="js/calculator.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
