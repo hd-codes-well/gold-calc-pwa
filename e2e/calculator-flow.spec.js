@@ -55,4 +55,46 @@ test.describe('Calculator Critical Path (Mode 1)', () => {
     const grandTotalText = await page.locator('#out-m1-grand').textContent();
     expect(grandTotalText?.replace(/\s/g, '')).toContain('73,645');
   });
+
+  test('should open print slot modal and mock print dialog', async ({ page }) => {
+    await page.goto('/');
+
+    // Print button should be visible in Mode 1
+    const printBtn = page.locator('button', { hasText: 'Print Estimate' });
+    await expect(printBtn).toBeVisible();
+
+    // Click print button
+    await printBtn.click();
+
+    // Print slot modal should open
+    const printModal = page.locator('#modal-print-slots');
+    await expect(printModal).not.toHaveClass(/hidden/);
+
+    // Grid should have 16 buttons
+    const slotButtons = page.locator('#print-slot-grid button');
+    await expect(slotButtons).toHaveCount(16);
+
+    // Mock window.print to avoid freezing the browser in headless mode
+    let printCalled = false;
+    await page.exposeFunction('mockPrint', () => { printCalled = true; });
+    await page.addScriptTag({ content: 'window.print = window.mockPrint;' });
+
+    // Click slot 5 (index 4)
+    await slotButtons.nth(4).click();
+
+    // Modal should close (wait for transition)
+    await page.waitForTimeout(250);
+    await expect(printModal).toHaveClass(/hidden/);
+
+    // Wait for the setTimeout in executePrint (200ms)
+    await page.waitForTimeout(300);
+
+    // Assert print was called
+    expect(printCalled).toBe(true);
+    
+    // Assert receipt positioning for slot 5 (row 1, col 0 => top: 25%, left: 0%)
+    const receipt = page.locator('#print-receipt');
+    await expect(receipt).toHaveCSS('top', '25%');
+    await expect(receipt).toHaveCSS('left', '0%');
+  });
 });

@@ -28,6 +28,37 @@
         .modal-enter { opacity: 0; transform: scale(0.95); transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
         .modal-enter-active { opacity: 1; transform: scale(1); }
         .modal-exit-active { opacity: 0; transform: scale(0.95); transition: opacity 0.15s ease-in, transform 0.15s ease-in; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            html, body { 
+                background: white !important; 
+                margin: 0 !important; 
+                padding: 0 !important; 
+                height: 100% !important;
+                max-height: 100% !important;
+                overflow: hidden !important;
+            }
+            body > *:not(#print-section) { display: none !important; }
+            
+            #print-section {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: white;
+                color: black;
+            }
+            .print-receipt {
+                width: 25%;
+                height: 25%;
+                position: absolute;
+                box-sizing: border-box;
+                padding: 10px;
+            }
+        }
     </style>
 </head>
 <body class="bg-[#E5E5EA] dark:bg-zinc-950 text-slate-800 dark:text-slate-100 pb-[220px] transition-colors duration-300">
@@ -155,6 +186,10 @@
                 <span data-i18n="grandTotal" class="text-sm font-extrabold text-slate-800 dark:text-white mb-1">Grand Total</span>
                 <span id="out-m1-grand" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-yellow-600 leading-none">₹ 0</span>
             </div>
+            <button onclick="printEstimate()" class="mt-4 w-full bg-slate-800 dark:bg-zinc-700 text-white dark:text-amber-500 font-bold py-3 rounded-xl flex justify-center items-center gap-2 active:scale-95 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"></path></svg>
+                <span data-i18n="printEstimate">Print Estimate</span>
+            </button>
         </div>
 
         <!-- FOOTER: MODE 2 -->
@@ -242,6 +277,60 @@
             <button id="btn-save-settings" data-i18n="saveBtn" class="w-full mt-6 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 rounded-[14px] transition-colors shadow-[0_4px_14px_rgba(245,158,11,0.4)]">
                 Save Changes
             </button>
+        </div>
+    </div>
+
+    <div id="modal-print-slots" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
+        <div id="modal-overlay-print" class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"></div>
+        <div class="glass relative w-[90%] max-w-sm rounded-[24px] p-6 shadow-2xl border border-white/20 dark:border-zinc-700/50 transform transition-all modal-enter">
+            <h2 class="text-xl font-bold mb-1 text-slate-800 dark:text-white">Select Print Slot</h2>
+            <p class="text-xs text-slate-500 mb-4">Choose where on the A4 page to print (1/16th size)</p>
+            
+            <div class="grid grid-cols-4 gap-2 mb-6" id="print-slot-grid">
+                <!-- Buttons injected via JS -->
+            </div>
+
+            <button id="btn-close-print" class="w-full bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 font-bold py-3 rounded-xl">Cancel</button>
+        </div>
+    </div>
+
+    <div id="print-section" class="hidden" aria-hidden="true">
+        <div id="print-receipt" class="print-receipt">
+            <div style="font-weight: bold; text-align: center; margin-bottom: 4px; font-size: 11px;">ESTIMATE</div>
+            <table style="width: 100%; border-collapse: collapse; font-size: 9px;">
+                <tr>
+                    <td style="padding: 2px 0;">Rate (10g)</td>
+                    <td style="padding: 2px 0; text-align: right;" id="print-rate"></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #000;">
+                    <td style="padding: 2px 0; padding-bottom: 4px;">Weight</td>
+                    <td style="padding: 2px 0; padding-bottom: 4px; text-align: right;" id="print-weight"></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0; padding-top: 4px;">Gold Value</td>
+                    <td style="padding: 2px 0; padding-top: 4px; text-align: right;" id="print-gold-value"></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;">Making</td>
+                    <td style="padding: 2px 0; text-align: right;" id="print-making"></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;">Other</td>
+                    <td style="padding: 2px 0; text-align: right;" id="print-other"></td>
+                </tr>
+                <tr style="font-weight: bold;">
+                    <td style="padding: 2px 0;">Subtotal</td>
+                    <td style="padding: 2px 0; text-align: right;" id="print-subtotal"></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #000;">
+                    <td style="padding: 2px 0; padding-bottom: 4px;">GST (<span id="print-gst-rate-val">3</span>%)</td>
+                    <td style="padding: 2px 0; padding-bottom: 4px; text-align: right;" id="print-gst"></td>
+                </tr>
+            </table>
+            <div style="font-size: 11px; font-weight: bold; padding-top: 4px; display: flex; justify-content: space-between;">
+                <span>Total</span>
+                <span id="print-grand"></span>
+            </div>
         </div>
     </div>
 

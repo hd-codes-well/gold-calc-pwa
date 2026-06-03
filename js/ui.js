@@ -187,6 +187,86 @@ document.addEventListener('DOMContentLoaded', () => {
         closeSettings();
     });
 
+    // Print Feature with Grid Slots
+    const printSlotGrid = document.getElementById('print-slot-grid');
+    if (printSlotGrid) {
+        for (let i = 0; i < 16; i++) {
+            const btn = document.createElement('button');
+            btn.className = "aspect-[1/1.414] bg-slate-200 dark:bg-zinc-700 hover:bg-amber-500 hover:text-white rounded border border-slate-300 dark:border-zinc-600 flex items-center justify-center text-xs font-bold transition-colors";
+            btn.innerText = i + 1;
+            btn.onclick = () => executePrint(i);
+            printSlotGrid.appendChild(btn);
+        }
+    }
+
+    const modalPrintSlots = document.getElementById('modal-print-slots');
+    const btnClosePrint = document.getElementById('btn-close-print');
+    const modalOverlayPrint = document.getElementById('modal-overlay-print');
+
+    const closePrintSlots = () => {
+        if (!modalPrintSlots) return;
+        modalPrintSlots.querySelector('.glass').classList.remove('modal-enter-active');
+        modalPrintSlots.querySelector('.glass').classList.add('modal-exit-active');
+        setTimeout(() => {
+            modalPrintSlots.classList.add('hidden');
+        }, 150);
+    };
+
+    if (btnClosePrint) btnClosePrint.addEventListener('click', closePrintSlots);
+    if (modalOverlayPrint) modalOverlayPrint.addEventListener('click', closePrintSlots);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalPrintSlots && !modalPrintSlots.classList.contains('hidden')) {
+            closePrintSlots();
+        }
+    });
+
+    window.printEstimate = function() {
+        if (currentMode !== 1 || !modalPrintSlots) return;
+        
+        modalPrintSlots.classList.remove('hidden');
+        modalPrintSlots.querySelector('.glass').classList.remove('modal-exit-active');
+        setTimeout(() => {
+            modalPrintSlots.querySelector('.glass').classList.add('modal-enter-active');
+        }, 10);
+    };
+
+    window.executePrint = function(slotIndex) {
+        const rate = getNum(inGoldRate);
+        const weight = getNum(inWeight);
+        const makingCharge = getNum(inMakingCharges);
+        const otherCharge = getNum(inOtherCharges);
+
+        const res = calculateTotal({ rate, weight, makingCharge, makingChargeType, otherCharge, gstRate });
+
+        document.getElementById('print-rate').innerText = formatRupee(rate);
+        document.getElementById('print-weight').innerText = weight + " g";
+        document.getElementById('print-gold-value').innerText = formatRupee(res.goldValue);
+        document.getElementById('print-making').innerText = formatRupee(res.makingValue);
+        document.getElementById('print-other').innerText = formatRupee(otherCharge);
+        document.getElementById('print-subtotal').innerText = formatRupee(res.preGst);
+        document.getElementById('print-gst-rate-val').innerText = gstRate;
+        document.getElementById('print-gst').innerText = formatRupee(res.gstValue);
+        document.getElementById('print-grand').innerText = formatRupee(res.grandTotal);
+
+        // Calculate positioning for 1/16th A4 (4x4 grid) using percentages
+        // This adapts perfectly to whatever safe printable area iOS Safari provides
+        const col = slotIndex % 4;
+        const row = Math.floor(slotIndex / 4);
+        
+        const left = col * 25;
+        const top = row * 25;
+
+        const receipt = document.getElementById('print-receipt');
+        receipt.style.left = left + '%';
+        receipt.style.top = top + '%';
+
+        closePrintSlots();
+        
+        setTimeout(() => {
+            window.print();
+        }, 200);
+    };
+
     // Initialize initial state
     updateCalculations();
 });
