@@ -1,6 +1,9 @@
-name: Deploy to Firebase Hosting
+name: CI/CD & Deploy to Firebase
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
 jobs:
@@ -30,6 +33,7 @@ jobs:
           retention-days: 7
 
       - name: Deploy to Firebase
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
