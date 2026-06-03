@@ -18,9 +18,9 @@ If you are an AI assistant picking up this project to add features, debug, or mo
 * **Multi-language Support:** The app supports English, Hindi, and Gujarati. Do not hardcode user-facing strings in HTML or UI logic. Use the dictionary in `js/i18n.js`.
 
 ### 2. Testing Requirements
-* The math engine (`js/calculator.js`) maintains **100% unit test coverage** using Jest.
-* If you modify any calculation logic, you MUST update `tests/calculator.test.js`.
-* Never suggest code changes to the calculator engine without also providing the updated Jest tests.
+* **Unit Tests:** The math engine (`js/calculator.js`) maintains **100% unit test coverage** using Jest. Modify `tests/calculator.test.js` if logic changes.
+* **E2E Tests:** UI flows and interactions are covered using **Playwright**. Modify `e2e/*.spec.js` if DOM structure or critical flows change.
+* Never suggest code changes without also ensuring the relevant Jest/Playwright tests are updated or added.
 
 ### 3. Agent Execution Limits (Security)
 * **DO NOT attempt to execute `git commit`, `git push`, or `git reset`.** The user's execution environment explicitly denies these commands to AI agents.
@@ -51,7 +51,13 @@ If you are an AI assistant picking up this project to add features, debug, or mo
 │   └── i18n.js                  # Localization dictionary
 ├── tests/
 │   └── calculator.test.js       # Jest unit tests for the math engine
-├── package.json                 # Node dependencies (Jest & Playwright)
+├── package.json                 # Node dependencies (Jest, Playwright)
+├── playwright.config.js         # Playwright configuration
+├── e2e/                         # Playwright end-to-end tests
+│   ├── calculator-flow.spec.js  
+│   ├── localization.spec.js     
+│   ├── mode2-find-rate.spec.js  
+│   └── mode3-find-charges.spec.js
 └── .github/workflows/           
     └── deploy.yml               # GitHub Actions CI/CD pipeline (Runs on PRs and merges)
 ```
@@ -78,10 +84,24 @@ npx serve .
 python3 -m http.server 8000
 ```
 
-### 2. Run the Test Suite
-Ensure dependencies are installed, then run Jest (Math Engine) and Playwright (E2E UI):
+### 2. Run the Test Suites
+Ensure dependencies are installed:
 ```bash
 npm install
+```
+
+Run unit tests (Math logic):
+```bash
+npm run test
+```
+
+Run End-to-End UI tests (Playwright):
+```bash
+npm run test:e2e
+```
+
+Alternatively, run all tests at once:
+```bash
 npm run test:all
 ```
 
