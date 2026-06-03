@@ -9,7 +9,8 @@ const i18nDictionary = {
         impliedGoldValue: "Implied Gold Value", impliedGoldRate: "Implied Gold Rate", perGram: "Per gram",
         minusGold: "Minus Gold Value", impliedMaking: "Implied Making Charges", flatOrPerc: "Flat Amount | Percentage",
         settingsTitle: "Settings", gstRateLabel: "GST Rate (%)", gstHelp: "Standard GST on gold jewelry in India is 3%. Only change this if tax laws update.", saveBtn: "Save Changes", gstLabel: "GST",
-        gstWarning: "Note: GST is modified from the standard 3%"
+        gstWarning: "Note: GST is modified from the standard 3%",
+        printEstimate: "Print Estimate", estimateTitle: "Price Estimate", dateLabel: "Date"
     },
     hi: {
         modeTotal: "कुल हिसाब", modeRate: "भाव निकालें", modeCharges: "बनवाई निकालें",
@@ -20,7 +21,8 @@ const i18nDictionary = {
         impliedGoldValue: "अनुमानित सोने का मूल्य", impliedGoldRate: "अनुमानित सोने का भाव", perGram: "प्रति ग्राम",
         minusGold: "माइनस सोने का मूल्य", impliedMaking: "अनुमानित बनवाई", flatOrPerc: "निश्चित राशि | प्रतिशत",
         settingsTitle: "सेटिंग्स", gstRateLabel: "जीएसटी दर (%)", gstHelp: "भारत में सोने पर मानक जीएसटी 3% है। टैक्स कानून बदलने पर ही इसे बदलें।", saveBtn: "सुरक्षित करें", gstLabel: "जीएसटी",
-        gstWarning: "ध्यान दें: जीएसटी मानक 3% से बदल दिया गया है"
+        gstWarning: "ध्यान दें: जीएसटी मानक 3% से बदल दिया गया है",
+        printEstimate: "अनुमान प्रिंट करें", estimateTitle: "मूल्य अनुमान", dateLabel: "तारीख"
     },
     gu: {
         modeTotal: "કુલ હિસાબ", modeRate: "ભાવ શોધો", modeCharges: "ઘડાઈ શોધો",
@@ -31,7 +33,8 @@ const i18nDictionary = {
         impliedGoldValue: "અંદાજિત સોનાની કિંમત", impliedGoldRate: "અંદાજિત સોનાનો ભાવ", perGram: "પ્રતિ ગ્રામ",
         minusGold: "બાદ સોનાની કિંમત", impliedMaking: "અંદાજિત ઘડાઈ", flatOrPerc: "ફિક્સ રકમ | ટકાવારી",
         settingsTitle: "સેટિંગ્સ", gstRateLabel: "જીએસટી દર (%)", gstHelp: "ભારતમાં સોના પર માનક જીએસટી 3% છે. જો ટેક્સ કાયદા બદલાય તો જ આ બદલો.", saveBtn: "સાચવો", gstLabel: "જીએસટી",
-        gstWarning: "નોંધ: જીએસટી માનક 3% થી બદલવામાં આવ્યો છે"
+        gstWarning: "નોંધ: જીએસટી માનક 3% થી બદલવામાં આવ્યો છે",
+        printEstimate: "અંદાજ પ્રિન્ટ કરો", estimateTitle: "કિંમત અંદાજ", dateLabel: "તારીખ"
     }
 };
 

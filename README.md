@@ -59,8 +59,19 @@ If you are an AI assistant picking up this project to add features, debug, or mo
 │   ├── mode2-find-rate.spec.js  
 │   └── mode3-find-charges.spec.js
 └── .github/workflows/           
-    └── deploy.yml               # GitHub Actions CI/CD pipeline
+    └── deploy.yml               # GitHub Actions CI/CD pipeline (Runs on PRs and merges)
 ```
+
+## ✨ Features
+
+- **Three Calculation Modes:**
+  - Calculate Total: Standard billing calculation including Weight, Rate, Making Charges, and GST.
+  - Find Rate: Reverse-calculate the implied Gold Rate from a final bill amount.
+  - Find Charges: Reverse-calculate implied Making Charges from a final bill amount.
+- **Print Estimates:** Generate clean, space-optimized 1/16th A4 physical receipts directly from the app. Includes an interactive slot-selector grid to save paper by reusing the same A4 sheet.
+- **Offline-First PWA:** Installs directly to mobile home screens and works seamlessly without an internet connection via Service Workers.
+- **Multilingual Support:** English, Hindi (हिंदी), and Gujarati (ગુજરાતી) supported out of the box.
+- **Dark Mode:** Automatically adapts to device system themes.
 
 ## 🚀 Local Development Workflow
 
@@ -87,6 +98,11 @@ npm run test
 Run End-to-End UI tests (Playwright):
 ```bash
 npm run test:e2e
+```
+
+Alternatively, run all tests at once:
+```bash
+npm run test:all
 ```
 
 ### 3. Deployment
